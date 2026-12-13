@@ -11,13 +11,13 @@ jobs:
         with: { gradle-version: 9.2.0 }
       - name: Build
         run: |
-          ZIP=$(find . -name 'eclipse-client-1_4_0.zip.zip' | head -1)
+          ZIP=$(find . -name 'eclipse-client-1_4_0.zip' | head -1)
           echo "Zip: $ZIP"
           unzip -oq "$ZIP" -d proj
           gradle -p proj build
       - uses: actions/upload-artifact@v4
         with:
-          name: novaclient-jar
+          name: eclipseclient-jar
           path: |
             proj/build/libs/*.jar
             !proj/build/libs/*-sources.jar
