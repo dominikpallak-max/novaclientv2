@@ -11,7 +11,7 @@ jobs:
         with: { gradle-version: 9.2.0 }
       - name: Build
         run: |
-          ZIP=$(find . -name 'NovaClient-updatedddd.zip' | head -1)
+          ZIP=$(find . -name 'NovaClient-updateddddd.zip' | head -1)
           echo "Zip: $ZIP"
           unzip -oq "$ZIP" -d proj
           gradle -p proj build
